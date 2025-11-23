@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Magic - Interactive Fox (Fixed)</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* --- CSS Variables --- */
+    :root {
+      --primary-color: #5d53c2; 
+      --text-dark: #2c3e50;
+      --text-medium: #7f8c8d;
+      --background-light: #ecf0f1;
+      --card-background: #ffffff;
+      --shadow: rgba(0, 0, 0, 0.1);
+      --fox-orange: #ff7f50; 
+      --fox-white: #f5f5f5;
+      --fox-dark: #333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body {
+      background: var(--background-light);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    #magic-fox-section {
+      padding: 120px 20px;
+      text-align: center;
+      min-height: 80vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h2 {
+      margin-bottom: 40px;
+      font-size: 2.2rem;
+      color: var(--primary-color);
+      font-weight: 600;
+    }
+
+    .magic-fox-container {
+      position: relative;
+      width: 350px;
+      height: 350px;
+      margin: 50px auto;
+      transform-style: preserve-3d;
+      transform-origin: center center;
+      /* Initial state for GSAP entrance handled by JS */
+    }
+    
+    .magic-fox-container svg {
+        width: 100%;
+        height: 100%;
+        display: block;
+        transform-origin: center center; 
+        position: absolute;
+        top: 0;
+        left: 0;
+        /* Ensure the entire SVG is visible before GSAP takes over */
+        opacity: 1; 
+    }
+
+    /* Individual SVG parts for animation */
+    /* NOTE: We now use `g` elements to wrap the paths for easier transformation */
+    #fox-head-group, #fox-body-group, #fox-tail-group {
+        transform-origin: center center;
+    }
+    
+    #fox-tail-group {
+        transform-origin: 70px 80px; /* Adjusted pivot point inside the 100x100 viewbox */
+    }
+
+    #fox-ear-left-path {
+        transform-origin: 35px 30px; 
+    }
+    #fox-ear-right-path {
+        transform-origin: 65px 30px; 
+    }
+
+    /* Utility div to force scrolling */
+    .spacer {
+        height: 100vh;
+    }
+    
+    .back {
+      margin: 40px auto 60px auto;
+      display: block;
+      width: fit-content;
+      padding: 12px 25px;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .back:hover {
+      background: #4a4199;
+      transform: translateY(-2px);
+    }
+  </style>
+
+</head>
+<body>
+
+  <div class="spacer">
+    <h1 style="text-align:center; padding-top: 50vh; color: var(--text-medium);">Scroll Down to Meet the Magic Fox 🦊✨ 👇</h1>
+  </div>
+
+  <section id="magic-fox-section">
+    <h2>Meet the Interactive Magic Fox</h2>
+    <p style="max-width: 600px; margin: 0 auto 40px;">This mystical fox responds to your mouse movement with subtle wiggles and interactive shifts, showcasing advanced animation techniques.</p>
+
+    <div class="magic-fox-container">
+        
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            
+            <g id="fox-body-group">
+                <path d="M30 90 Q10 80 10 70 L15 60 L85 60 L90 70 Q90 80 70 90 Z" fill="var(--fox-orange)" stroke="var(--fox-dark)" stroke-width="2"/>
+                <path d="M30 90 L70 90 L50 75 Z" fill="var(--fox-white)"/>
+            </g>
+
+            <g id="fox-tail-group">
+                <path d="M70 90 Q85 80 90 70 L80 65 Q75 60 70 70 L70 90Z" fill="var(--fox-orange)" stroke="var(--fox-dark)" stroke-width="2"/>
+                <path d="M70 90 L85 85 L70 70 Z" fill="var(--fox-white)"/>
+            </g>
+
+            <g id="fox-head-group">
+                <path id="fox-ear-left-path" d="M35 30 L30 15 L40 20 L35 30Z" fill="var(--fox-orange)" stroke="var(--fox-dark)" stroke-width="1.5"/>
+                <path id="fox-ear-right-path" d="M65 30 L70 15 L60 20 L65 30Z" fill="var(--fox-orange)" stroke="var(--fox-dark)" stroke-width="1.5"/>
+                
+                <path d="M35 30 Q50 15 65 30 L60 50 Q50 45 40 50 Z" fill="var(--fox-orange)" stroke="var(--fox-dark)" stroke-width="2"/>
+                <path d="M40 50 Q50 55 60 50 Q55 60 50 65 Q45 60 40 50Z" fill="var(--fox-white)" stroke="var(--fox-dark)" stroke-width="1.5"/>
+
+                <circle id="fox-eye-left" cx="45" cy="40" r="2" fill="var(--fox-dark)"/>
+                <circle id="fox-eye-right" cx="55" cy="40" r="2" fill="var(--fox-dark)"/>
+            </g>
+        </svg>
+    </div>
+    
+    <a href="index.html" class="back">⬅ Back to Home</a>
+  </section>
+  
+  <div class="spacer"></div>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const foxContainer = document.querySelector(".magic-fox-container");
+    const foxHead = document.getElementById("fox-head-group");
+    const foxBody = document.getElementById("fox-body-group");
+    const foxTail = document.getElementById("fox-tail-group");
+    const foxEarLeft = document.getElementById("fox-ear-left-path");
+    const foxEarRight = document.getElementById("fox-ear-right-path");
+    const foxEyes = document.querySelectorAll("#fox-eye-left, #fox-eye-right");
+
+    // --- 1. Initial Scroll-Triggered Entrance (Magical Appearance) ---
+    gsap.from(foxContainer, {
+      y: 50,
+      opacity: 0,
+      scale: 0.8,
+      filter: "blur(10px)",
+      duration: 2,
+      ease: "power3.out",
+      scrollTrigger: {
+        trigger: "#magic-fox-section",
+        start: "top 70%",
+        onComplete: () => {
+          startFoxIdleAnimation();
+        }
+      }
+    });
+
+    // --- 2. Continuous Idle Animation (Wiggle/Float) ---
+    function startFoxIdleAnimation() {
+        // Body subtle float
+        gsap.to(foxBody, {
+            y: "+=3", 
+            rotation: 0.2, 
+            duration: 4,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: -1,
+        });
+
+        // Head subtle float
+        gsap.to(foxHead, {
+            y: "-=2", 
+            rotation: -0.1,
+            duration: 3,
+            ease: "sine.inOut",
+            yoyo: true,
+            repeat: -1,
+        });
+
+        // Tail wag
+        gsap.to(foxTail, {
+            rotation: 5, 
+            duration: 1.5,
+            ease: "power1.inOut",
+            yoyo: true,
+            repeat: -1,
+        });
+
+        // Ears twitch
+        gsap.to([foxEarLeft, foxEarRight], {
+            rotation: -3, 
+            duration: 0.8,
+            ease: "power1.inOut",
+            yoyo: true,
+            repeat: -1,
+            stagger: {
+                each: 0.4, 
+                from: "random"
+            }
+        });
+    }
+
+
+    // --- 3. Mouse Interaction (Parallax & Part-Specific Reactions) ---
+    document.addEventListener('mousemove', (e) => {
+        const foxRect = foxContainer.getBoundingClientRect();
+        const foxCenterX = foxRect.left + foxRect.width / 2;
+        const foxCenterY = foxRect.top + foxRect.height / 2;
+
+        const xOffset = (e.clientX - foxCenterX) / foxRect.width;
+        const yOffset = (e.clientY - foxCenterY) / foxRect.height;
+
+        // Fox container subtle shift (parallax for the whole fox)
+        gsap.to(foxContainer, {
+            x: xOffset * 30, 
+            y: yOffset * 20, 
+            rotationY: xOffset * 10,
+            rotationX: yOffset * 5,
+            duration: 1.2,
+            ease: "power2.out",
+        });
+
+        // Head slightly more reactive
+        gsap.to(foxHead, {
+            x: xOffset * -8,
+            y: yOffset * -5,
+            rotation: xOffset * 3, 
+            duration: 0.6,
+            ease: "power1.out",
+        });
+        
+        // Eyes follow the mouse (subtle translation)
+        gsap.to(foxEyes, {
+            x: xOffset * 5, 
+            y: yOffset * 5,
+            duration: 0.4,
+            ease: "power1.out",
+        });
+
+        // Ears react independently
+        gsap.to(foxEarLeft, {
+            rotation: yOffset * -10, 
+            x: xOffset * -3,
+            duration: 0.4,
+            ease: "power1.out",
+        });
+        gsap.to(foxEarRight, {
+            rotation: yOffset * 10, 
+            x: xOffset * 3,
+            duration: 0.4,
+            ease: "power1.out",
+        });
+
+        // Tail subtle reaction
+        gsap.to(foxTail, {
+            rotation: xOffset * 15, 
+            y: yOffset * 5,
+            duration: 0.8,
+            ease: "power1.out",
+        });
+    });
+  </script>
+
+</body>
+</html>

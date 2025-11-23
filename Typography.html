@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Typography - Learn Design</title>
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+  <style>
+    /* --- CSS Variables (Modern Palette) --- */
+    :root {
+      --primary-color: #5d53c2; /* Deep Muted Violet */
+      --secondary-color: #4b92c4; /* Muted Ocean Blue */
+      --text-dark: #2c3e50; /* Darker Text for Contrast */
+      --text-medium: #7f8c8d; /* Subdued Text */
+      --background-light: #ecf0f1; /* Very Light Grey */
+      --card-background: #ffffff;
+      --shadow: rgba(0, 0, 0, 0.08);
+    }
+
+    /* --- Global Styles --- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      /* Modern Font Stack */
+      font-family: 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    body {
+      background: var(--background-light);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* --- Header & Typography --- */
+    header {
+      padding: 40px 20px;
+      background: linear-gradient(120deg, var(--primary-color), var(--secondary-color));
+      color: white;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+        font-size: 2.5em;
+        font-weight: 700;
+        margin-bottom: 5px;
+    }
+
+    h2 {
+      font-size: 2em;
+      font-weight: 600;
+      margin-bottom: 15px;
+      color: var(--primary-color);
+    }
+
+    section { 
+      padding: 80px 20px; /* Increased vertical padding for more whitespace */
+      text-align: center; 
+    }
+
+    /* --- Example Boxes (Cards) --- */
+    .example-box {
+      background: var(--card-background);
+      padding: 30px; /* Increased padding inside the box */
+      border-radius: 12px; /* Smoother corners */
+      /* Enhanced shadow for a lifted effect */
+      box-shadow: 0 8px 25px var(--shadow); 
+      margin: 30px auto; /* Increased margin around the box */
+      max-width: 650px;
+      transition: transform 0.3s ease;
+    }
+    
+    .example-box:hover {
+        transform: translateY(-3px); /* Subtle lift on hover */
+    }
+
+    .font-sample { 
+        margin: 18px 0; /* More spacing between examples */
+        font-size: 1.1em; /* Slightly larger text */
+        color: var(--text-dark);
+    }
+    
+    .font-sample strong {
+        color: var(--primary-color);
+    }
+
+    /* --- Back Button --- */
+    .back {
+      margin: 40px auto 60px auto; /* Centered and ample vertical spacing */
+      display: block;
+      width: fit-content;
+      padding: 12px 25px;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      transition: background 0.3s, transform 0.2s;
+    }
+
+    .back:hover {
+      background: #4a4199; /* Slightly darker violet */
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 data-aos="fade-down">🔤 Typography Essentials</h1>
+    <p data-aos="fade-down" data-aos-delay="200">Learn how fonts create mood, structure, and maximize readability in design.</p>
+  </header>
+
+  <section>
+    <h2 data-aos="fade-up">Font Weight</h2>
+    <p data-aos="fade-up" data-aos-delay="100" style="max-width: 700px; margin: 0 auto 20px;">Weight determines the thickness of the characters and is essential for visual hierarchy.</p>
+    <div class="example-box" data-aos="fade-up">
+      <p class="font-sample" style="font-weight:300;"><strong>Light Weight (300)</strong> - Soft, minimal, and best for large displays.</p>
+      <p class="font-sample" style="font-weight:500;"><strong>Medium Weight (500)</strong> - Clean, highly readable, and ideal for body text.</p>
+      <p class="font-sample" style="font-weight:700;"><strong>Bold Weight (700)</strong> - Strong, commanding, and used for emphasis or headlines.</p>
+    </div>
+    
+    <hr style="border: none; border-top: 1px dashed #dcdde1; max-width: 400px; margin: 60px auto;">
+
+    <h2 data-aos="fade-up" style="margin-top:60px;">Letter Spacing (Kerning/Tracking)</h2>
+    <p data-aos="fade-up" data-aos-delay="100" style="max-width: 700px; margin: 0 auto 20px;">Controls the space between characters, affecting clarity and style, especially in titles.</p>
+    <div class="example-box" data-aos="fade-up" data-aos-delay="200">
+      <p class="font-sample" style="letter-spacing:0px;"><strong>Normal Spacing</strong> - Default and generally appropriate for body text.</p>
+      <p class="font-sample" style="letter-spacing:3px;"><strong>Wider Spacing</strong> - Creates an elegant and dramatic effect (used for all-caps headings).</p>
+      <p class="font-sample" style="letter-spacing:-1px;"><strong>Tighter Spacing</strong> - Can be visually interesting but difficult to read if overdone.</p>
+    </div>
+
+    <hr style="border: none; border-top: 1px dashed #dcdde1; max-width: 400px; margin: 60px auto;">
+
+    <h2 data-aos="fade-up" style="margin-top:60px;">Line Height (Leading)</h2>
+    <p data-aos="fade-up" data-aos-delay="100" style="max-width: 700px; margin: 0 auto 20px;">The vertical space between lines of text. Crucial for long-form readability.</p>
+    <div class="example-box" data-aos="fade-up" data-aos-delay="400">
+      <p class="font-sample" style="line-height:1;"><strong>Line Height 1.0.</strong> This is text with minimal line-height. It looks tight and makes paragraphs feel dense and heavy. Avoid this for primary content.</p>
+      <p class="font-sample" style="line-height:1.6;"><strong>Line Height 1.6.</strong> This is text with a good line-height. It feels open, allows the eye to track easily, and is considered the standard for optimal readability.</p>
+      <p class="font-sample" style="line-height:2;"><strong>Line Height 2.0.</strong> This is text with very spacious line-height. While clean, it wastes vertical space and can disconnect lines in a paragraph.</p>
+    </div>
+
+    <a href="index.html" class="back">⬅ Back to Home</a>
+  </section>
+
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script> 
+    AOS.init({
+        duration: 800,
+        once: true
+    }); 
+  </script>
+</body>
+</html>
