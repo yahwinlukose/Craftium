@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,17 +9,24 @@
   <style>
     /* --- CSS Variables (Consistent Modern Palette) --- */
     :root {
-      --primary-color: #5d53c2; /* Deep Muted Violet */
-      --secondary-color: #4b92c4; /* Muted Ocean Blue */
-      --text-dark: #2c3e50; /* Darker Text for Contrast */
-      --text-medium: #7f8c8d; /* Subdued Text */
-      --background-light: #ecf0f1; /* Very Light Grey */
+      --primary-color: #5d53c2;
+      /* Deep Muted Violet */
+      --secondary-color: #4b92c4;
+      /* Muted Ocean Blue */
+      --text-dark: #2c3e50;
+      /* Darker Text for Contrast */
+      --text-medium: #7f8c8d;
+      /* Subdued Text */
+      --background-light: #ecf0f1;
+      /* Very Light Grey */
       --card-background: #ffffff;
       --shadow: rgba(0, 0, 0, 0.08);
 
       /* Layout Specific Colors */
-      --flex-color: #2ecc71; /* Green for Flex */
-      --grid-color: #f1c40f; /* Yellow for Grid */
+      --flex-color: #2ecc71;
+      /* Green for Flex */
+      --grid-color: #f1c40f;
+      /* Yellow for Grid */
     }
 
     /* --- Global Styles --- */
@@ -46,9 +54,9 @@
     }
 
     h1 {
-        font-size: 2.5em;
-        font-weight: 700;
-        margin-bottom: 5px;
+      font-size: 2.5em;
+      font-weight: 700;
+      margin-bottom: 5px;
     }
 
     h2 {
@@ -58,72 +66,88 @@
       color: var(--primary-color);
     }
 
-    section { 
+    section {
       padding: 80px 20px;
-      text-align: center; 
+      text-align: center;
     }
 
     /* --- Example Boxes (Cards) --- */
     .example-box {
       background: var(--card-background);
-      padding: 40px; /* Increased padding */
+      padding: 40px;
+      /* Increased padding */
       border-radius: 12px;
-      box-shadow: 0 8px 25px var(--shadow); 
+      box-shadow: 0 8px 25px var(--shadow);
       margin: 30px auto;
       max-width: 750px;
       transition: transform 0.3s ease;
     }
-    
+
     .example-box:hover {
-        transform: translateY(-3px);
+      transform: translateY(-3px);
     }
 
     /* --- Flexbox Demo Styles --- */
     .flex-demo {
-      display:flex;
-      justify-content:space-around; /* More modern spacing */
-      gap:20px;
-      margin-top:20px;
+      display: flex;
+      justify-content: space-around;
+      /* More modern spacing */
+      gap: 20px;
+      margin-top: 20px;
       padding: 10px;
-      min-height: 160px; /* Ensures the box has height */
+      min-height: 160px;
+      /* Ensures the box has height */
     }
 
     .flex-item {
-      width: 150px; /* Slightly wider */
+      width: 150px;
+      /* Slightly wider */
       height: 120px;
       background: var(--flex-color);
       color: white;
       font-weight: 600;
-      display: flex; /* Centering content inside item */
+      display: flex;
+      /* Centering content inside item */
       justify-content: center;
       align-items: center;
-      border-radius:12px;
+      border-radius: 12px;
       transition: background 0.3s;
     }
-    .flex-item:hover { background: #27ae60; } /* Subtle hover effect */
+
+    .flex-item:hover {
+      background: #27ae60;
+    }
+
+    /* Subtle hover effect */
 
     /* --- Grid Demo Styles --- */
     .grid-demo {
-      display:grid;
+      display: grid;
       /* Responsive-friendly grid columns */
-      grid-template-columns:repeat(auto-fit, minmax(150px, 1fr)); 
-      gap:20px;
-      margin-top:20px;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
       padding: 10px;
     }
 
     .grid-item {
-      min-height:120px;
+      min-height: 120px;
       background: var(--grid-color);
       color: var(--text-dark);
       font-weight: 600;
-      display: flex; /* Centering content inside item */
+      display: flex;
+      /* Centering content inside item */
       justify-content: center;
       align-items: center;
-      border-radius:12px;
+      border-radius: 12px;
       transition: background 0.3s;
     }
-    .grid-item:hover { background: #f39c12; } /* Subtle hover effect */
+
+    .grid-item:hover {
+      background: #f39c12;
+    }
+
+    /* Subtle hover effect */
 
     /* --- Back Button --- */
     .back {
@@ -147,15 +171,19 @@
     }
   </style>
 </head>
+
 <body>
   <header>
     <h1 data-aos="fade-down">📐 Layouts & Structure</h1>
-    <p data-aos="fade-down" data-aos-delay="200">Learn **Flexbox** and **CSS Grid**, the essential tools for modern web layout.</p>
+    <p data-aos="fade-down" data-aos-delay="200">Learn **Flexbox** and **CSS Grid**, the essential tools for modern web
+      layout.</p>
   </header>
 
   <section>
     <h2 data-aos="fade-up">Flexbox (1D Layout)</h2>
-    <p data-aos="fade-up" data-aos-delay="150" style="max-width: 700px; margin: 0 auto 20px;">The **Flexible Box Module** is designed for arranging content in a **single dimension** (either a row or a column). It's perfect for navigation bars, spacing elements, and alignment. 
+    <p data-aos="fade-up" data-aos-delay="150" style="max-width: 700px; margin: 0 auto 20px;">The **Flexible Box
+      Module** is designed for arranging content in a **single dimension** (either a row or a column). It's perfect for
+      navigation bars, spacing elements, and alignment.
     </p>
 
     <div class="example-box" data-aos="fade-up">
@@ -166,11 +194,13 @@
         <div class="flex-item">Item 3</div>
       </div>
     </div>
-    
+
     <hr style="border: none; border-top: 1px dashed #dcdde1; max-width: 400px; margin: 60px auto;">
 
     <h2 data-aos="fade-up" style="margin-top:60px;">CSS Grid (2D Layout)</h2>
-    <p data-aos="fade-up" data-aos-delay="150" style="max-width: 700px; margin: 0 auto 20px;">The **Grid Layout Module** is perfect for **two-dimensional** layouts, simultaneously controlling rows and columns. It's ideal for major page areas like headers, footers, and complex content structures. 
+    <p data-aos="fade-up" data-aos-delay="150" style="max-width: 700px; margin: 0 auto 20px;">The **Grid Layout Module**
+      is perfect for **two-dimensional** layouts, simultaneously controlling rows and columns. It's ideal for major page
+      areas like headers, footers, and complex content structures.
     </p>
 
     <div class="example-box" data-aos="fade-up" data-aos-delay="200">
@@ -185,15 +215,16 @@
       </div>
     </div>
 
-    <a href="index.html" class="back">⬅ Back to Home</a>
+    <a href="{{ url_for('index') }}" class="back">⬅ Back to Home</a>
   </section>
 
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-  <script> 
+  <script>
     AOS.init({
-        duration: 800,
-        once: true
+      duration: 800,
+      once: true
     }); 
   </script>
 </body>
+
 </html>

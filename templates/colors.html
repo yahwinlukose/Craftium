@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,11 +9,16 @@
   <style>
     /* --- CSS Variables for Colors (Refined) --- */
     :root {
-      --primary-color: #5d53c2; /* Deep Muted Violet */
-      --secondary-color: #4b92c4; /* Muted Ocean Blue */
-      --text-dark: #2c3e50; /* Darker Text for Contrast */
-      --text-medium: #7f8c8d; /* Subdued Text */
-      --background-light: #ecf0f1; /* Very Light Grey */
+      --primary-color: #5d53c2;
+      /* Deep Muted Violet */
+      --secondary-color: #4b92c4;
+      /* Muted Ocean Blue */
+      --text-dark: #2c3e50;
+      /* Darker Text for Contrast */
+      --text-medium: #7f8c8d;
+      /* Subdued Text */
+      --background-light: #ecf0f1;
+      /* Very Light Grey */
       --card-background: #ffffff;
       --shadow: rgba(0, 0, 0, 0.08);
     }
@@ -44,9 +50,9 @@
     }
 
     h1 {
-        font-size: 2.5em;
-        font-weight: 700;
-        margin-bottom: 5px;
+      font-size: 2.5em;
+      font-weight: 700;
+      margin-bottom: 5px;
     }
 
     h2 {
@@ -55,11 +61,11 @@
       margin-bottom: 10px;
       color: var(--primary-color);
     }
-    
+
     h3 {
-        font-weight: 500;
-        color: var(--text-dark);
-        margin-top: 20px;
+      font-weight: 500;
+      color: var(--text-dark);
+      margin-top: 20px;
     }
 
     section {
@@ -87,36 +93,43 @@
     }
 
     .palette {
-      width: 140px; /* Slightly larger */
+      width: 140px;
+      /* Slightly larger */
       height: 140px;
-      border-radius: 12px; /* Smoother corners */
-      box-shadow: 0 4px 15px var(--shadow); /* Softer shadow */
+      border-radius: 12px;
+      /* Smoother corners */
+      box-shadow: 0 4px 15px var(--shadow);
+      /* Softer shadow */
       cursor: pointer;
       transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
-      border: 1px solid rgba(0, 0, 0, 0.05); /* Subtle border for definition */
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      /* Subtle border for definition */
     }
 
-    .palette:hover { 
-      transform: scale(1.08); /* Less aggressive zoom */
+    .palette:hover {
+      transform: scale(1.08);
+      /* Less aggressive zoom */
       box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
-    } 
+    }
 
     .palette-code {
-      margin-top: 15px; /* Enough space */
+      margin-top: 15px;
+      /* Enough space */
       font-size: 13px;
       font-weight: 600;
       color: var(--text-dark);
     }
-    
+
     .palette-psychology {
-        font-size: 12px;
-        color: var(--text-medium);
-        margin-top: 5px;
+      font-size: 12px;
+      color: var(--text-medium);
+      margin-top: 5px;
     }
 
     /* --- Back Button --- */
     .back {
-      margin: 40px auto 60px auto; /* Centered and ample vertical spacing */
+      margin: 40px auto 60px auto;
+      /* Centered and ample vertical spacing */
       display: block;
       width: fit-content;
       padding: 12px 25px;
@@ -131,59 +144,63 @@
     }
 
     .back:hover {
-      background: #4a4199; /* Slightly darker violet */
+      background: #4a4199;
+      /* Slightly darker violet */
       transform: translateY(-2px);
     }
-    
+
     /* --- Combination Section Specific Styling --- */
     #combos {
-        background: var(--card-background);
-        border-top: 1px solid #ecf0f1;
+      background: var(--card-background);
+      border-top: 1px solid #ecf0f1;
     }
-    
+
     #combos .palette-combo {
       margin-bottom: 60px;
       padding: 20px 0;
       border-bottom: 1px dashed #ecf0f1;
     }
 
-    #combos .palette-combo > div {
+    #combos .palette-combo>div {
       display: flex;
       justify-content: center;
       gap: 20px;
       flex-wrap: wrap;
       margin-top: 20px;
     }
-    
+
     #combos p {
-        margin-top: 10px;
-        font-style: italic;
-        color: var(--text-medium);
-        max-width: 400px;
-        margin-left: auto;
-        margin-right: auto;
+      margin-top: 10px;
+      font-style: italic;
+      color: var(--text-medium);
+      max-width: 400px;
+      margin-left: auto;
+      margin-right: auto;
     }
-    
+
     hr {
-        border: none;
-        height: 1px;
-        background-color: #dcdde1;
-        margin: 0;
+      border: none;
+      height: 1px;
+      background-color: #dcdde1;
+      margin: 0;
     }
-    </style>
+  </style>
 </head>
+
 <body>
   <header>
     <h1 data-aos="fade-down">🎨 Color Theory Fundamentals</h1>
-    <p data-aos="fade-down" data-aos-delay="200">Learn how color harmonies and psychology shape effective design aesthetics.</p>
+    <p data-aos="fade-down" data-aos-delay="200">Learn how color harmonies and psychology shape effective design
+      aesthetics.</p>
   </header>
 
   <section>
     <h2 data-aos="fade-up">Color Categories & Psychology</h2>
-    <p data-aos="fade-up" data-aos-delay="100">Understanding color temperature helps in setting the right emotional mood for your design.</p>
-    
+    <p data-aos="fade-up" data-aos-delay="100">Understanding color temperature helps in setting the right emotional mood
+      for your design.</p>
+
     <div class="palette-container">
-    
+
       <div class="color-swatch-group" data-aos="fade-up">
         <div class="palette" style="background:#f39c12"></div>
         <p class="palette-code">#f39c12</p>
@@ -199,7 +216,7 @@
         <p class="palette-code">#f1c40f</p>
         <p class="palette-psychology">Joy, Optimism, Clarity</p>
       </div>
-      
+
       <div class="color-swatch-group" data-aos="fade-up" data-aos-delay="300">
         <div class="palette" style="background:#3498db"></div>
         <p class="palette-code">#3498db</p>
@@ -228,15 +245,16 @@
       </div>
     </div>
   </section>
-  
-  <hr/>
+
+  <hr />
 
   <section id="combos">
     <h2 data-aos="fade-up">🎨 Color Combinations (Harmonies)</h2>
-    <p data-aos="fade-up" data-aos-delay="150" style="margin-bottom: 40px;">These palettes are built on established color principles for guaranteed visual harmony. 
+    <p data-aos="fade-up" data-aos-delay="150" style="margin-bottom: 40px;">These palettes are built on established
+      color principles for guaranteed visual harmony.
 
-[Image of color wheel with Triadic, Analogous, and Complementary schemes highlighted]
-</p>
+      [Image of color wheel with Triadic, Analogous, and Complementary schemes highlighted]
+    </p>
 
     <div class="palette-combo" data-aos="fade-right">
       <h3>Triadic Combination</h3>
@@ -245,7 +263,8 @@
         <div class="palette" style="background:#33d9b2"></div>
         <div class="palette" style="background:#575fcf"></div>
       </div>
-      <p>A **Bold and Balanced** scheme using three colors evenly spaced on the color wheel. This combination is vibrant and requires careful use of one dominant color.</p>
+      <p>A **Bold and Balanced** scheme using three colors evenly spaced on the color wheel. This combination is vibrant
+        and requires careful use of one dominant color.</p>
     </div>
 
     <div class="palette-combo" data-aos="fade-left">
@@ -255,7 +274,8 @@
         <div class="palette" style="background:#2980b9"></div>
         <div class="palette" style="background:#1abc9c"></div>
       </div>
-      <p>A **Soothing and Harmonious** scheme using colors next to each other on the color wheel. This creates a unified and serene look, often found in nature.</p>
+      <p>A **Soothing and Harmonious** scheme using colors next to each other on the color wheel. This creates a unified
+        and serene look, often found in nature.</p>
     </div>
 
     <div class="palette-combo" data-aos="fade-right" style="border-bottom: none;">
@@ -264,18 +284,20 @@
         <div class="palette" style="background:#e74c3c"></div>
         <div class="palette" style="background:#2ecc71"></div>
       </div>
-      <p>**Vibrant Contrast**: High-impact combination of colors directly opposite each other (Red and Green). Excellent for drawing attention and high energy designs.</p>
+      <p>**Vibrant Contrast**: High-impact combination of colors directly opposite each other (Red and Green). Excellent
+        for drawing attention and high energy designs.</p>
     </div>
   </section>
 
-  <a href="index.html" class="back">⬅ Back to Home</a>
-    
+  <a href="{{ url_for('index') }}" class="back">⬅ Back to Home</a>
+
   <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
   <script>
     AOS.init({
-        duration: 800,
-        once: true
+      duration: 800,
+      once: true
     });
   </script>
 </body>
+
 </html>
